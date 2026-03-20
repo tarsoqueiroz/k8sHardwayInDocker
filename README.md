@@ -32,7 +32,7 @@ O foco não é criar um ambiente de produção, mas sim um laboratório didátic
 
 A. A Camada de "Hardware" (Docker Host)
 
-Os nós serão containers rodando em uma rede Docker isolada (ex: 172.18.0.0/16). O container "Edge" terá mapeamento de portas estático com o Host para servir de ponto de entrada.
+Os nós serão containers rodando em uma rede Docker isolada (ex: 172.27.0.0/16). O container "Edge" terá mapeamento de portas estático com o Host para servir de ponto de entrada.
 
 B. O Dockerfile Customizado (A Golden Image)
 
@@ -62,11 +62,11 @@ D. O Nó de Interface (Edge Node)
 Este nó atuará como o "Load Balancer" do mundo real.
 
 - **Função:** Rodar um Ingress Controller (Nginx ou HAProxy).
-- **Portas:** Mapeará 80/443 do host para o cluster.ortas: Mapeará 80/443 do host para o cluster.
+- **Portas:** Mapeará 80/443 do host para o cluster.
 
 ### 4. Roteiro de Execução (Milestones)
 
-Fase: Descrição / Resultado Esperado
+(Fase: Descrição / Resultado Esperado)
 
 - **01 Blueprint:** Criação do Dockerfile e do docker-compose.yaml (ou script de subida). 5 containers "vazios" mas preparados rodando.
 - **02 Gênese:** kubeadm init no Master e configuração do kubeconfig. API Server respondendo, mas nós NotReady.
@@ -80,4 +80,7 @@ Fase: Descrição / Resultado Esperado
 - **MTU:** Problemas comuns de rede em containers Docker que exigem ajuste de MTU nas interfaces virtuais.
 - **Persistência:** Uso de volumes Docker para simular o armazenamento persistente dos nós (etcd).
 
-## 
+## Pre-Req
+
+Começando com o ambiente a ser utilizado.
+
